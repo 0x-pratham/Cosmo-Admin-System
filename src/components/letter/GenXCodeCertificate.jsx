@@ -1,309 +1,333 @@
-import signature from "@/assets/signatures/signature1.png"
-import stamp from "@/assets/stamps/stamp1.svg"
-import chevron from "@/assets/logo/chevron.png"
+import React from "react"
+
+export const DEFAULT_GENXCODE_RECOGNITION =
+  'IN RECOGNITION OF VALUABLE CONTRIBUTION AT "PROMPTWARS X TAKE OFF WITH GENXCODE" TECH FEST, A 12-HRS HACKATHON IN COLLABORATION WITH HACK2SKILL AND GOOGLE FOR DEVELOPERS.'
+
+function CornerFlourish({ className = "" }) {
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      width="144"
+      height="144"
+      className={`w-36 h-36 text-[#6D7075] pointer-events-none select-none ${className}`}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M14 166V26C14 19.3726 19.3726 14 26 14H166"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M20 160V31C20 25.4772 24.4772 21 30 21H160"
+        stroke="currentColor"
+        strokeWidth="0.75"
+        opacity="0.8"
+      />
+      <circle cx="24" cy="24" r="5" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+      <path
+        d="M28 24C44 10 68 12 78 26C86 37 76 50 64 46C55 43 54 32 62 29"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M24 28C10 44 12 68 26 78C37 86 50 76 46 64C43 55 32 54 29 62"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M34 34C52 34 68 46 72 64C75 77 65 88 55 83C48 80 48 70 55 68"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M34 34C34 52 46 68 64 72C77 75 88 65 83 55C80 48 70 48 68 55"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M84 14C96 8 110 10 116 18C120 23 114 28 109 25"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 84C8 96 10 110 18 116C23 120 28 114 25 109"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function CenterScrollDivider({ vertical = false }) {
+  if (vertical) {
+    return (
+      <svg
+        viewBox="0 0 24 120"
+        width="20"
+        height="96"
+        className="w-5 h-24 text-[#6D7075] pointer-events-none select-none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M12 4L9 12H15L12 4Z" fill="currentColor" opacity="0.85" />
+        <line x1="12" y1="12" x2="12" y2="42" stroke="currentColor" strokeWidth="1.1" />
+        <path
+          d="M12 42C6 46 6 54 12 58C18 54 18 46 12 42Z"
+          stroke="currentColor"
+          strokeWidth="1.1"
+        />
+        <path
+          d="M12 78C6 74 6 66 12 62C18 66 18 74 12 78Z"
+          stroke="currentColor"
+          strokeWidth="1.1"
+        />
+        <line x1="12" y1="78" x2="12" y2="108" stroke="currentColor" strokeWidth="1.1" />
+        <path d="M12 116L9 108H15L12 116Z" fill="currentColor" opacity="0.85" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg
+      viewBox="0 0 180 28"
+      width="144"
+      height="28"
+      className="w-36 h-7 text-[#6D7075] pointer-events-none select-none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="14" cy="14" r="3.2" stroke="currentColor" strokeWidth="1.15" />
+      <line x1="18" y1="14" x2="62" y2="14" stroke="currentColor" strokeWidth="1.1" />
+      <path
+        d="M62 14C70 5 84 6 88 14C84 22 70 23 62 14Z"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      />
+      <path
+        d="M118 14C110 5 96 6 92 14C96 22 110 23 118 14Z"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      />
+      <circle cx="90" cy="14" r="2" fill="currentColor" opacity="0.85" />
+      <line x1="118" y1="14" x2="162" y2="14" stroke="currentColor" strokeWidth="1.1" />
+      <circle cx="166" cy="14" r="3.2" stroke="currentColor" strokeWidth="1.15" />
+    </svg>
+  )
+}
+
+function resolveCertificateDate({ certificateDate, startDate, endDate }) {
+  if (certificateDate?.trim()) {
+    return certificateDate.trim()
+  }
+  if (startDate && endDate && startDate !== endDate) {
+    return `${startDate} – ${endDate}`
+  }
+  return endDate || startDate || "January 1st 2027"
+}
 
 export default function GenXCodeCertificate({
-  studentName = "Student Name",
-  domainName = "Domain Name",
-  role = "",
-  startDate = "Start Date",
-  endDate = "End Date",
-  certificateId = "GENX-CERT-000000",
-  issueDate,
+  studentName = "Theodore Charles",
+  certificateDate = "",
+  recognitionText = "",
+  startDate = "",
+  endDate = "",
+  certificateId = "",
+  signatureSrc = "/prathamsign.png",
+  signatoryLabel = "Founder, GenXCode",
+  certificateRef = null,
 }) {
-  const issued = issueDate || endDate || "Date"
- 
+  const displayName = studentName?.trim() || "Theodore Charles"
+  const displayDate = resolveCertificateDate({
+    certificateDate,
+    startDate,
+    endDate,
+  })
+  const recognitionStatement =
+    recognitionText?.trim() || DEFAULT_GENXCODE_RECOGNITION
+
   return (
     <div
-      className="relative overflow-hidden mx-auto bg-white"
+      ref={certificateRef}
+      className="relative w-full h-full overflow-hidden select-none"
       style={{
-        width: "1123px",
-        height: "794px",
-        fontFamily: '"Google Sans Flex", system-ui, sans-serif',
-        color: "#1e293b",
-        boxShadow: "0 0 0 1px rgba(0,0,0,0.05), 0 20px 40px -10px rgba(0,0,0,0.1)",
+        backgroundColor: "#FAF8F2",
+        backgroundImage:
+          "radial-gradient(circle at 50% 45%, rgba(255,253,248,0.85) 0%, rgba(244,239,227,0.65) 100%)",
       }}
     >
-      {/* ---------- Right Body Panel (Background & Watermark) ---------- */}
-      <div 
-        className="absolute inset-0 pointer-events-none" 
-        style={{
-          background: "radial-gradient(circle at 100% 0%, rgba(104, 40, 162, 0.04) 0%, transparent 60%)",
-          zIndex: 1
-        }}
-      />
-
-      {/* ---------- Left Panel (Deep Purple Brand Column) ---------- */}
-      <div
-        className="absolute left-0 top-0 h-full shadow-[8px_0_32px_rgba(27,5,62,0.15)] flex flex-col justify-between"
-        style={{ 
-          width: "320px", 
-          background: "linear-gradient(170deg, #160431 0%, #2f0e54 50%, #4a1584 100%)", 
-          zIndex: 2 
-        }}
-      >
-        {/* Top: Logo & Brand Name */}
-        <div style={{ padding: "72px 48px 0" }}>
-          <div className="flex items-center gap-4 mb-6">
-            <img 
-              src="/icon.png" 
-              alt="GenXCode" 
-              crossOrigin="anonymous"
-              style={{ width: "56px", height: "56px", objectFit: "contain", borderRadius: "8px" }} 
-            />
-            <span style={{ color: "#c7a6f3", fontSize: "20px", fontWeight: 300 }}>X</span>
-            <img 
-              src="/aws.jpeg" 
-              alt="AWS" 
-              crossOrigin="anonymous"
-              style={{ width: "56px", height: "56px", objectFit: "contain", borderRadius: "8px", backgroundColor: "#fff" }} 
-            />
-          </div>
-
-          <h2
-            style={{
-              color: "#ffffff",
-              fontFamily: '"Times New Roman", serif',
-              fontSize: "28px",
-              fontWeight: 700,
-              letterSpacing: "0.02em",
-              lineHeight: 1.2,
-            }}
-          >
-            GenXCode <br />
-            AWS Workshop
-          </h2>
-
-          <p
-            style={{
-              color: "#c7a6f3",
-              fontSize: "11px",
-              fontWeight: 600,
-              letterSpacing: "0.4em",
-              textTransform: "uppercase",
-              marginTop: "12px",
-              opacity: 0.9
-            }}
-          >
-            By Cosmolix
-          </p>
+      {/* Top & Bottom Horizontal Border Lines + Center Scrolls */}
+      <div className="flex items-center justify-center absolute top-[13px] inset-x-28 pointer-events-none">
+        <div className="flex-1 h-[1px] bg-[rgba(109,112,117,0.6)]" />
+        <div className="mx-3">
+          <CenterScrollDivider />
         </div>
- 
-        {/* Middle: Abstract Chevron Overlay */}
-        <div className="relative flex-1 flex items-center overflow-hidden w-full">
-          <img
-            src={chevron}
-            alt=""
-            style={{
-              position: "absolute",
-              left: "-40px",
-              width: "400px",
-              height: "auto",
-              opacity: 0.06,
-              mixBlendMode: "plus-lighter"
-            }}
-          />
-        </div>
- 
-        {/* Bottom: Secure Credential Badge */}
-        <div style={{ padding: "0 48px 72px" }}>
-          <div 
-            style={{ 
-              background: "rgba(0,0,0,0.2)", 
-              borderRadius: "12px", 
-              padding: "16px 20px",
-              border: "1px solid rgba(199, 166, 243, 0.15)"
-            }}
-          >
-            <p
-              style={{
-                color: "#a78bfa",
-                fontSize: "10px",
-                letterSpacing: "0.25em",
-                textTransform: "uppercase",
-                marginBottom: "6px",
-                fontWeight: 600
-              }}
-            >
-              Credential No.
-            </p>
-
-            <p
-              style={{
-                color: "#ffffff", 
-                fontFamily: "'IBM Plex Mono', monospace",
-                fontSize: "15px",
-                letterSpacing: "0.1em",
-                fontWeight: 500,
-              }}
-            >
-              {certificateId || "PENDING"}
-            </p>
-          </div>
-        </div>
+        <div className="flex-1 h-[1px] bg-[rgba(109,112,117,0.6)]" />
       </div>
- 
-      {/* ---------- Right Body Panel (Content) ---------- */}
-      <div
-        className="absolute top-0 h-full flex flex-col"
-        style={{ left: "320px", right: 0, padding: "80px 88px", zIndex: 3 }}
-      >
-        
-        {/* Header Section */}
-        <div>
-          <div className="flex items-center gap-4 mb-5">
-            <div style={{ width: "48px", height: "2px", backgroundColor: "#6828a2" }} />
 
-            <p
-              style={{
-                fontSize: "13px",
-                fontWeight: 700,
-                letterSpacing: "0.35em",
-                textTransform: "uppercase",
-                color: "#6828a2",
-              }}
-            >
-              Certificate of Participation
-            </p>
-          </div>
-  
-          <h1
-            style={{
-              fontFamily: '"Times New Roman", serif',
-              fontWeight: 700,
-              fontSize: "56px",
-              color: "#160431",
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Certificate of Completion
-          </h1>
+      <div className="flex items-center justify-center absolute bottom-[13px] inset-x-28 pointer-events-none">
+        <div className="flex-1 h-[1px] bg-[rgba(109,112,117,0.6)]" />
+        <div className="mx-3">
+          <CenterScrollDivider />
         </div>
+        <div className="flex-1 h-[1px] bg-[rgba(109,112,117,0.6)]" />
+      </div>
 
-        {/* Core Content Section */}
-        <div style={{ marginTop: "64px", maxWidth: "720px" }}>
-          <p 
-            style={{ 
-              fontSize: "15px", 
-              color: "#64748b", 
-              textTransform: "uppercase", 
-              letterSpacing: "0.2em", 
-              fontWeight: 600,
-              marginBottom: "20px"
-            }}
-          >
-            This is proudly presented to
-          </p>
-          
-          <div style={{ marginBottom: "36px" }}>
-            <span
-              style={{
-                fontFamily: '"Times New Roman", serif',
-                fontSize: "46px",
-                fontWeight: 700,
-                color: "#160431",
-                borderBottom: "3px solid #160431",
-                display: "inline-block",
-                paddingBottom: "16px",
-                paddingRight: "32px",
-                minWidth: "350px",
-                lineHeight: 1.2
-              }}
-            >
-              {studentName}
-            </span>
-          </div>
-          
-          <p
-            style={{
-              fontSize: "16px",
-              lineHeight: 1.9,
-              color: "#334155",
-              textAlign: "justify"
-            }}
-          >
-            for actively participating as a{" "}
-            <strong style={{ color: "#160431", fontWeight: 700 }}>
-              {role || "Participant"}
-            </strong>{" "}
-            in the{" "}
-            <strong style={{ color: "#160431", fontWeight: 700 }}>
-              AWS Cloud Workshop
-            </strong>{" "}
-            organized by{" "}
-            <strong style={{ color: "#160431", fontWeight: 700 }}>
-              GenXCode
-            </strong>{" "}
-            on{" "}
-            <strong style={{ color: "#160431", fontWeight: 700 }}>
-              {endDate || "[Date]"}
-            </strong>
-            . The participant demonstrated genuine enthusiasm, a collaborative
-            approach and a strong commitment to active learning and
-            interactive problem-solving throughout the event.
-          </p>
+      {/* Left & Right Vertical Border Lines + Center Scrolls */}
+      <div className="flex flex-col items-center justify-center absolute left-[13px] inset-y-28 pointer-events-none">
+        <div className="flex-1 w-[1px] bg-[rgba(109,112,117,0.6)]" />
+        <div className="my-3">
+          <CenterScrollDivider vertical />
         </div>
+        <div className="flex-1 w-[1px] bg-[rgba(109,112,117,0.6)]" />
+      </div>
 
-        {/* Spacer */}
-        <div style={{ flex: 1 }} />
+      <div className="flex flex-col items-center justify-center absolute right-[13px] inset-y-28 pointer-events-none">
+        <div className="flex-1 w-[1px] bg-[rgba(109,112,117,0.6)]" />
+        <div className="my-3">
+          <CenterScrollDivider vertical />
+        </div>
+        <div className="flex-1 w-[1px] bg-[rgba(109,112,117,0.6)]" />
+      </div>
 
-        {/* Footer Section */}
-        <div className="flex items-end justify-between w-full mt-10">
-          
-          {/* Issue Date */}
-          <div style={{ paddingBottom: "16px" }}>
-            <p style={{ fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#64748b", fontWeight: 700 }}>
-              Date of Issue
-            </p>
+      {/* 4 Ornate Corner Flourishes */}
+      <CornerFlourish className="absolute top-0 left-0" />
+      <CornerFlourish className="absolute top-0 right-0 -scale-x-100" />
+      <CornerFlourish className="absolute bottom-0 left-0 -scale-y-100" />
+      <CornerFlourish className="absolute bottom-0 right-0 scale-x-[-1] scale-y-[-1]" />
 
-            <p style={{ fontSize: "17px", fontWeight: 700, marginTop: "8px", color: "#160431" }}>
-              {issued}
-            </p>
-          </div>
-
-          {/* Stamp and Signature Container */}
-          <div className="flex items-center" style={{ gap: "56px", marginRight: "16px" }}>
-            
-            {/* Stamp */}
+      {/* Main Certificate Content */}
+      <div className="relative z-10 h-full w-full px-20 pt-10 pb-12 flex flex-col justify-between">
+        {/* Top Row: Aligned on One Line with GenXCode Kept Up */}
+        <div className="flex items-center justify-between h-28">
+          <div className="w-48 h-28 flex items-start justify-start">
             <img
-              src={stamp}
-              alt="Official Stamp"
-              style={{ 
-                height: "108px", 
-                width: "108px", 
-                objectFit: "contain", 
-                opacity: 0.9,
-                transform: "translateY(12px) rotate(-2deg)", 
-              }}
+              data-cert-logo="genxcode"
+              src="/genxcode.svg"
+              alt="GenXCode"
+              className="w-36 h-24 scale-110 origin-top-left object-contain"
             />
-            
-            {/* Signature Area */}
-            <div className="flex flex-col items-center">
-              <img 
-                src={signature} 
-                alt="Authorized Signature" 
-                style={{ 
-                  height: "64px", 
-                  objectFit: "contain", 
-                  marginBottom: "12px",
-                  opacity: 0.95
-                }} 
-              />
+          </div>
 
-              <div style={{ width: "240px", borderTop: "2px solid #e2e8f0", paddingTop: "12px", textAlign: "center" }}>
-                <p style={{ fontSize: "15px", fontWeight: 700, color: "#160431", letterSpacing: "0.02em" }}>
-                  Authorized Signatory
-                </p>
+          <div className="w-48 h-28 flex items-center justify-end">
+            <img
+              data-cert-logo="hack2skill"
+              src="/Hack2Skill.jpg"
+              alt="Hack2Skill"
+              className="max-h-24 max-w-full object-contain"
+            />
+          </div>
+        </div>
 
-                <p style={{ fontSize: "12px", color: "#64748b", marginTop: "4px", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 500 }}>
-                  GenXCode Division
-                </p>
-              </div>
+        {/* Center Block: Title, Recipient, Recognition Statement */}
+        <div className="text-center my-auto px-8">
+          <h1
+            className="text-[#0A162B] text-[54px] font-semibold tracking-[0.08em] leading-tight uppercase"
+            style={{ fontFamily: "'Cinzel', 'Cormorant Garamond', Georgia, serif" }}
+          >
+            CERTIFICATE
+          </h1>
+          <p
+            className="text-[#0A162B] text-[32px] font-medium tracking-[0.14em] mt-1 uppercase"
+            style={{ fontFamily: "'Cinzel', 'Cormorant Garamond', Georgia, serif" }}
+          >
+            OF APPRECIATION
+          </p>
+
+          <p
+            className="text-[#1A2740] text-[15px] tracking-[0.18em] uppercase mt-8"
+            style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+          >
+            THIS CERTIFICATE IS PRESENTED TO
+          </p>
+
+          <div className="max-w-md mx-auto mt-4 pb-2 border-b border-[rgba(90,94,102,0.7)]">
+            <div
+              className="text-[#121926] text-[52px] leading-snug px-2"
+              style={{ fontFamily: "'Great Vibes', cursive" }}
+            >
+              {displayName}
+            </div>
+          </div>
+
+          <p
+            className="max-w-3xl mx-auto text-[#1A2740] text-[14px] leading-relaxed tracking-[0.13em] uppercase mt-7"
+            style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+          >
+            {recognitionStatement}
+          </p>
+
+          {certificateId ? (
+            <p
+              className="text-[#5A5E66] text-xs tracking-[0.2em] uppercase mt-3"
+              style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+            >
+              ID: {certificateId}
+            </p>
+          ) : null}
+        </div>
+
+        {/* Bottom Row: Date & Signature */}
+        <div className="grid grid-cols-2 gap-24 max-w-2xl w-full mx-auto pt-2 text-center">
+          <div className="flex flex-col items-center justify-end">
+            <div
+              className="text-[#162238] text-[22px] pb-1.5"
+              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+            >
+              {displayDate}
+            </div>
+            <div className="w-full border-t border-[rgba(90,94,102,0.7)] pt-1.5">
+              <span
+                className="text-[#1A2740] text-base tracking-wide"
+                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+              >
+                Date
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center justify-end">
+            <div className="h-16 flex items-end justify-center overflow-visible">
+              {signatureSrc ? (
+                <img
+                  src={signatureSrc}
+                  alt={signatoryLabel}
+                  className="max-h-full max-w-[220px] scale-125 translate-y-1.5 origin-bottom object-contain opacity-90 mix-blend-multiply"
+                />
+              ) : (
+                <svg
+                  viewBox="0 0 140 44"
+                  className="w-44 h-16 translate-y-1.5 text-[#1E2430]"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M28 36C36 22 44 8 47 7C49 6 44 26 42 33C46 25 54 18 58 21C61 23 56 31 61 31C67 31 74 23 82 25C90 27 98 25 112 24"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+            </div>
+            <div className="w-full border-t border-[rgba(90,94,102,0.7)] pt-1.5">
+              <span
+                className="text-[#1A2740] text-base tracking-wide"
+                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+              >
+                {signatoryLabel}
+              </span>
             </div>
           </div>
         </div>
-        
       </div>
     </div>
   )
