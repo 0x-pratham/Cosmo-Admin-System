@@ -26,6 +26,18 @@ function splitCsvLine(line) {
   return cells
 }
 
+function formatIsoDateLabel(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+  if (!match) return value
+  const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+  if (Number.isNaN(d.getTime())) return value
+  return d.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  })
+}
+
 export function parseCertificateCsv(csvText) {
   const lines = csvText
     .replace(/^\uFEFF/, "")
@@ -41,10 +53,25 @@ export function parseCertificateCsv(csvText) {
 
   const headers = splitCsvLine(lines[0]).map((h) => h.toLowerCase())
   const nameIdx = headers.findIndex((h) =>
-    ["name", "student_name", "student name", "full_name", "full name"].includes(h)
+    [
+      "name",
+      "student_name",
+      "student name",
+      "full_name",
+      "full name",
+      "team name",
+      "team_name",
+    ].includes(h)
   )
   const emailIdx = headers.findIndex((h) =>
-    ["email", "student_email", "student email", "mail"].includes(h)
+    [
+      "email",
+      "student_email",
+      "student email",
+      "mail",
+      "members",
+      "member",
+    ].includes(h)
   )
   const dateIdx = headers.findIndex((h) =>
     ["date", "certificate_date", "certificate date", "event_date"].includes(h)
@@ -52,19 +79,21 @@ export function parseCertificateCsv(csvText) {
 
   if (nameIdx === -1 || emailIdx === -1) {
     throw new Error(
-      "CSV header must include 'name' and 'email' columns (and optional 'date')."
+      "CSV header must include Name ('name' or 'Team Name') and Email ('email' or 'Members') columns."
     )
   }
 
   const rows = lines.slice(1).map((line, index) => {
     const cols = splitCsvLine(line)
-    const name = (cols[nameIdx] ?? "").trim()
+    // Preserve exact capitalization from CSV; only collapse accidental double spaces
+    const name = (cols[nameIdx] ?? "").replace(/\s+/g, " ").trim()
     const email = (cols[emailIdx] ?? "").trim()
-    const date = dateIdx !== -1 ? (cols[dateIdx] ?? "").trim() : ""
+    const rawDate = dateIdx !== -1 ? (cols[dateIdx] ?? "").trim() : ""
+    const date = rawDate ? formatIsoDateLabel(rawDate) : ""
 
     let validationError = ""
     if (!name) {
-      validationError = "Missing student name"
+      validationError = "Missing recipient name"
     } else if (!email || !EMAIL_REGEX.test(email)) {
       validationError = "Invalid or missing email"
     }
@@ -90,9 +119,9 @@ export function parseCertificateCsv(csvText) {
 
 export function downloadSampleCertificateCsv() {
   const sample = [
-    "name,email,date",
-    "Theodore Charles,theodore@example.com,January 1st 2027",
-    "Aarav Sharma,aarav@example.com,December 7, 2026",
+    "Team Name,Members,Date",
+    "ALFEJ JAVED INAMDAR,alfejinamdar03@gmail.com,2026-12-06",
+    "Aaradhya Shekdar,aaradhya.shek@gmail.com,2026-12-06",
   ].join("\n")
 
   const blob = new Blob([sample], { type: "text/csv;charset=utf-8;" })
