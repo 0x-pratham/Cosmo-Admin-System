@@ -7,57 +7,59 @@ function CornerFlourish({ className = "" }) {
   return (
     <svg
       viewBox="0 0 180 180"
-      className={`w-28 h-28 sm:w-36 sm:h-36 text-[#6D7075] pointer-events-none select-none ${className}`}
+      width="144"
+      height="144"
+      className={`w-36 h-36 text-[#6D7075] pointer-events-none select-none ${className}`}
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M14 172V26C14 19.3726 19.3726 14 26 14H172"
+        d="M14 166V26C14 19.3726 19.3726 14 26 14H166"
         stroke="currentColor"
-        strokeWidth="1.35"
+        strokeWidth="1.4"
       />
       <path
-        d="M20 166V31C20 25.4772 24.4772 21 30 21H166"
+        d="M20 160V31C20 25.4772 24.4772 21 30 21H160"
         stroke="currentColor"
-        strokeWidth="0.7"
-        opacity="0.75"
+        strokeWidth="0.75"
+        opacity="0.8"
       />
-      <circle cx="24" cy="24" r="5" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="24" cy="24" r="5" stroke="currentColor" strokeWidth="1.25" />
       <circle cx="24" cy="24" r="1.8" fill="currentColor" />
       <path
         d="M28 24C44 10 68 12 78 26C86 37 76 50 64 46C55 43 54 32 62 29"
         stroke="currentColor"
-        strokeWidth="1.25"
+        strokeWidth="1.3"
         strokeLinecap="round"
       />
       <path
         d="M24 28C10 44 12 68 26 78C37 86 50 76 46 64C43 55 32 54 29 62"
         stroke="currentColor"
-        strokeWidth="1.25"
+        strokeWidth="1.3"
         strokeLinecap="round"
       />
       <path
         d="M34 34C52 34 68 46 72 64C75 77 65 88 55 83C48 80 48 70 55 68"
         stroke="currentColor"
-        strokeWidth="1.05"
+        strokeWidth="1.1"
         strokeLinecap="round"
       />
       <path
         d="M34 34C34 52 46 68 64 72C77 75 88 65 83 55C80 48 70 48 68 55"
         stroke="currentColor"
-        strokeWidth="1.05"
+        strokeWidth="1.1"
         strokeLinecap="round"
       />
       <path
         d="M84 14C96 8 110 10 116 18C120 23 114 28 109 25"
         stroke="currentColor"
-        strokeWidth="1"
+        strokeWidth="1.05"
         strokeLinecap="round"
       />
       <path
         d="M14 84C8 96 10 110 18 116C23 120 28 114 25 109"
         stroke="currentColor"
-        strokeWidth="1"
+        strokeWidth="1.05"
         strokeLinecap="round"
       />
     </svg>
@@ -69,24 +71,26 @@ function CenterScrollDivider({ vertical = false }) {
     return (
       <svg
         viewBox="0 0 24 120"
+        width="20"
+        height="96"
         className="w-5 h-24 text-[#6D7075] pointer-events-none select-none"
         fill="none"
         aria-hidden="true"
       >
-        <path d="M12 4L9 12H15L12 4Z" fill="currentColor" opacity="0.8" />
-        <line x1="12" y1="12" x2="12" y2="42" stroke="currentColor" strokeWidth="1" />
+        <path d="M12 4L9 12H15L12 4Z" fill="currentColor" opacity="0.85" />
+        <line x1="12" y1="12" x2="12" y2="42" stroke="currentColor" strokeWidth="1.1" />
         <path
           d="M12 42C6 46 6 54 12 58C18 54 18 46 12 42Z"
           stroke="currentColor"
-          strokeWidth="1"
+          strokeWidth="1.1"
         />
         <path
           d="M12 78C6 74 6 66 12 62C18 66 18 74 12 78Z"
           stroke="currentColor"
-          strokeWidth="1"
+          strokeWidth="1.1"
         />
-        <line x1="12" y1="78" x2="12" y2="108" stroke="currentColor" strokeWidth="1" />
-        <path d="M12 116L9 108H15L12 116Z" fill="currentColor" opacity="0.8" />
+        <line x1="12" y1="78" x2="12" y2="108" stroke="currentColor" strokeWidth="1.1" />
+        <path d="M12 116L9 108H15L12 116Z" fill="currentColor" opacity="0.85" />
       </svg>
     )
   }
@@ -94,25 +98,27 @@ function CenterScrollDivider({ vertical = false }) {
   return (
     <svg
       viewBox="0 0 180 28"
+      width="144"
+      height="28"
       className="w-36 h-7 text-[#6D7075] pointer-events-none select-none"
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="14" cy="14" r="3.2" stroke="currentColor" strokeWidth="1.1" />
-      <line x1="18" y1="14" x2="62" y2="14" stroke="currentColor" strokeWidth="1" />
+      <circle cx="14" cy="14" r="3.2" stroke="currentColor" strokeWidth="1.15" />
+      <line x1="18" y1="14" x2="62" y2="14" stroke="currentColor" strokeWidth="1.1" />
       <path
         d="M62 14C70 5 84 6 88 14C84 22 70 23 62 14Z"
         stroke="currentColor"
-        strokeWidth="1.05"
+        strokeWidth="1.1"
       />
       <path
         d="M118 14C110 5 96 6 92 14C96 22 110 23 118 14Z"
         stroke="currentColor"
-        strokeWidth="1.05"
+        strokeWidth="1.1"
       />
       <circle cx="90" cy="14" r="2" fill="currentColor" opacity="0.85" />
-      <line x1="118" y1="14" x2="162" y2="14" stroke="currentColor" strokeWidth="1" />
-      <circle cx="166" cy="14" r="3.2" stroke="currentColor" strokeWidth="1.1" />
+      <line x1="118" y1="14" x2="162" y2="14" stroke="currentColor" strokeWidth="1.1" />
+      <circle cx="166" cy="14" r="3.2" stroke="currentColor" strokeWidth="1.15" />
     </svg>
   )
 }
@@ -203,14 +209,16 @@ export default function GenXCodeCertificate({
         <div className="flex items-center justify-between h-28">
           <div className="w-48 h-28 flex items-start justify-start">
             <img
+              data-cert-logo="genxcode"
               src="/genxcode.svg"
               alt="GenXCode"
-              className="max-h-full max-w-full scale-125 origin-top-left object-contain"
+              className="w-36 h-24 scale-110 origin-top-left object-contain"
             />
           </div>
 
           <div className="w-48 h-28 flex items-center justify-end">
             <img
+              data-cert-logo="hack2skill"
               src="/Hack2Skill.jpg"
               alt="Hack2Skill"
               className="max-h-24 max-w-full object-contain"
