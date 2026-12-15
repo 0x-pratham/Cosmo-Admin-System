@@ -7,34 +7,57 @@ const CERT_WIDTH = 1123
 const CERT_HEIGHT = 794
 const HD_SCALE = 4
 
-async function rasterizeSvgToPngDataUrl(url, size = 512) {
-  return new Promise((resolve) => {
-    const img = new Image()
-    img.crossOrigin = "anonymous"
-    img.onload = () => {
-      try {
-        const ratio =
-          img.naturalWidth && img.naturalHeight
-            ? img.naturalWidth / img.naturalHeight
-            : 1
-        const w = ratio >= 1 ? size : Math.round(size * ratio)
-        const h = ratio >= 1 ? Math.round(size / ratio) : size
+async function rasterizeSvgToPngDataUrl(url, maxDim = 600) {
+  try {
+    const res = await fetch(url)
+    let svgText = await res.text()
 
-        const canvas = document.createElement("canvas")
-        canvas.width = w
-        canvas.height = h
-        const ctx = canvas.getContext("2d")
-        ctx.imageSmoothingEnabled = true
-        ctx.imageSmoothingQuality = "high"
-        ctx.drawImage(img, 0, 0, w, h)
-        resolve(canvas.toDataURL("image/png"))
-      } catch {
+    const viewBoxMatch = /viewBox=["']\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*["']/i.exec(
+      svgText
+    )
+    const vbWidth = viewBoxMatch ? parseFloat(viewBoxMatch[3]) : 512
+    const vbHeight = viewBoxMatch ? parseFloat(viewBoxMatch[4]) : 512
+    const ratio = vbWidth && vbHeight ? vbWidth / vbHeight : 1
+
+    const outWidth = ratio >= 1 ? maxDim : Math.round(maxDim * ratio)
+    const outHeight = ratio >= 1 ? Math.round(maxDim / ratio) : maxDim
+
+    svgText = svgText.replace(
+      /<svg\b([^>]*)>/i,
+      (_, attrs) =>
+        `<svg${attrs.replace(/\s(?:width|height)=["'][^"']*["']/gi, "")} width="${outWidth}" height="${outHeight}">`
+    )
+
+    const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" })
+    const blobUrl = URL.createObjectURL(blob)
+
+    return await new Promise((resolve) => {
+      const img = new Image()
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas")
+          canvas.width = outWidth
+          canvas.height = outHeight
+          const ctx = canvas.getContext("2d")
+          ctx.imageSmoothingEnabled = true
+          ctx.imageSmoothingQuality = "high"
+          ctx.drawImage(img, 0, 0, outWidth, outHeight)
+          URL.revokeObjectURL(blobUrl)
+          resolve(canvas.toDataURL("image/png"))
+        } catch {
+          URL.revokeObjectURL(blobUrl)
+          resolve(null)
+        }
+      }
+      img.onerror = () => {
+        URL.revokeObjectURL(blobUrl)
         resolve(null)
       }
-    }
-    img.onerror = () => resolve(null)
-    img.src = url
-  })
+      img.src = blobUrl
+    })
+  } catch {
+    return null
+  }
 }
 
 async function waitForImagesLoaded(container) {
@@ -61,7 +84,7 @@ export async function exportCertificatePdf({ studentName, certificateId }) {
     await document.fonts.ready
   }
 
-  const genxLogoPng = await rasterizeSvgToPngDataUrl("/genxcode.svg", 512)
+  const genxLogoPng = await rasterizeSvgToPngDataUrl("/genxcode.svg", 600)
 
   // Stage an unclipped full-size node in the DOM so html2canvas sees all 4 corners & logos
   const stage = document.createElement("div")
