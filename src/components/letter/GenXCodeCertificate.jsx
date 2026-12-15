@@ -10,6 +10,7 @@ function CornerFlourish({ style = {} }) {
       width="144"
       height="144"
       style={{
+        display: "block",
         width: "144px",
         height: "144px",
         color: "#6D7075",
@@ -204,17 +205,46 @@ export default function GenXCodeCertificate({
         <div className="flex-1 w-[1px]" style={{ backgroundColor: "rgba(109, 112, 117, 0.6)" }} />
       </div>
 
-      {/* 4 Ornate Corner Flourishes using explicit CSS transform (supported by html2canvas) */}
-      <CornerFlourish style={{ position: "absolute", top: 0, left: 0 }} />
-      <CornerFlourish
-        style={{ position: "absolute", top: 0, right: 0, transform: "scaleX(-1)" }}
-      />
-      <CornerFlourish
-        style={{ position: "absolute", bottom: 0, left: 0, transform: "scaleY(-1)" }}
-      />
-      <CornerFlourish
-        style={{ position: "absolute", bottom: 0, right: 0, transform: "scale(-1, -1)" }}
-      />
+      {/* 4 Ornate Corner Flourishes in wrapper divs so html2canvas flips cleanly */}
+      <div style={{ position: "absolute", top: 0, left: 0, width: 144, height: 144 }}>
+        <CornerFlourish />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          right: 0,
+          width: 144,
+          height: 144,
+          transform: "scaleX(-1)",
+        }}
+      >
+        <CornerFlourish />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          width: 144,
+          height: 144,
+          transform: "scaleY(-1)",
+        }}
+      >
+        <CornerFlourish />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          right: 0,
+          width: 144,
+          height: 144,
+          transform: "scale(-1, -1)",
+        }}
+      >
+        <CornerFlourish />
+      </div>
 
       {/* Main Certificate Content */}
       <div className="relative z-10 h-full w-full px-20 pt-10 pb-12 flex flex-col justify-between">
@@ -226,8 +256,9 @@ export default function GenXCodeCertificate({
               src="/genxcode.svg"
               alt="GenXCode"
               style={{
-                width: "132px",
-                height: "104px",
+                height: "96px",
+                width: "auto",
+                maxWidth: "176px",
                 objectFit: "contain",
               }}
             />
