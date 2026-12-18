@@ -4,9 +4,11 @@ export const DEFAULT_FOUNDERS_WORKSHOP_RECOGNITION =
   'IN RECOGNITION OF ACTIVE PARTICIPATION AND ENGAGEMENT AT THE FOUNDER\'S WORKSHOP ON AI, CYBER SECURITY & VERSION CONTROL LED BY MR. PRATHAMESH BHIL, ORGANIZED BY GENXCODE IN COLLABORATION WITH HACK2SKILL AND GOOGLE FOR DEVELOPERS.'
 
 const INK_BLACK = "#000000"
-const BORDER_COLOR = "#6D7075"
-const BORDER_RULE = "1px solid rgba(90, 94, 102, 0.7)"
-const BORDER_TRACK_STYLE = { backgroundColor: "rgba(109, 112, 117, 0.6)" }
+const ACCENT_PURPLE = "#5f2295"
+const BORDER_COLOR = "#4A4E57"
+const INNER_FRAME_BORDER = "1px solid rgba(95, 34, 149, 0.25)"
+const BORDER_RULE = "1px solid rgba(0, 0, 0, 0.65)"
+const BORDER_TRACK_STYLE = { backgroundColor: "rgba(74, 78, 87, 0.55)" }
 const GENXCODE_LOGO_SRC = "/genxcode.svg"
 
 const FONT_CINZEL = { fontFamily: "'Cinzel', 'Cormorant Garamond', Georgia, serif", color: INK_BLACK }
@@ -31,10 +33,10 @@ const CornerFlourish = memo(function CornerFlourish() {
       fill="none"
       aria-hidden="true"
     >
-      <path d="M14 166V26C14 19.3726 19.3726 14 26 14H166" stroke={BORDER_COLOR} strokeWidth="1.4" />
-      <path d="M20 160V31C20 25.4772 24.4772 21 30 21H160" stroke={BORDER_COLOR} strokeWidth="0.75" opacity="0.8" />
+      <path d="M14 166V26C14 19.3726 19.3726 14 26 14H166" stroke={BORDER_COLOR} strokeWidth="1.5" />
+      <path d="M20 160V31C20 25.4772 24.4772 21 30 21H160" stroke={ACCENT_PURPLE} strokeWidth="0.8" opacity="0.55" />
       <circle cx="24" cy="24" r="5" stroke={BORDER_COLOR} strokeWidth="1.25" />
-      <circle cx="24" cy="24" r="1.8" fill={BORDER_COLOR} />
+      <circle cx="24" cy="24" r="1.8" fill={ACCENT_PURPLE} />
       <path
         d="M28 24C44 10 68 12 78 26C86 37 76 50 64 46C55 43 54 32 62 29"
         stroke={BORDER_COLOR}
@@ -109,7 +111,7 @@ const CenterScrollDivider = memo(function CenterScrollDivider({ vertical = false
       <line x1="18" y1="14" x2="62" y2="14" stroke={BORDER_COLOR} strokeWidth="1.1" />
       <path d="M62 14C70 5 84 6 88 14C84 22 70 23 62 14Z" stroke={BORDER_COLOR} strokeWidth="1.1" />
       <path d="M118 14C110 5 96 6 92 14C96 22 110 23 118 14Z" stroke={BORDER_COLOR} strokeWidth="1.1" />
-      <circle cx="90" cy="14" r="2" fill={BORDER_COLOR} opacity="0.85" />
+      <circle cx="90" cy="14" r="2" fill={ACCENT_PURPLE} opacity="0.85" />
       <line x1="118" y1="14" x2="162" y2="14" stroke={BORDER_COLOR} strokeWidth="1.1" />
       <circle cx="166" cy="14" r="3.2" stroke={BORDER_COLOR} strokeWidth="1.15" />
     </svg>
@@ -169,9 +171,16 @@ function FoundersWorkshopCertificate({
       style={{
         backgroundColor: "#FAF8F2",
         backgroundImage:
-          "radial-gradient(circle at 50% 45%, rgba(255,253,248,0.88) 0%, rgba(244,239,227,0.7) 100%)",
+          "radial-gradient(circle at 50% 45%, rgba(255,253,248,0.92) 0%, rgba(244,239,227,0.72) 100%)",
       }}
     >
+      {/* Subtle Inner Frame Hairline */}
+      <div
+        className="pointer-events-none absolute inset-6 z-[1]"
+        style={{ border: INNER_FRAME_BORDER }}
+        aria-hidden="true"
+      />
+
       {/* GenXCode Watermark Layer */}
       <div
         className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center"
@@ -281,7 +290,7 @@ function FoundersWorkshopCertificate({
           ) : null}
         </div>
 
-        <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-24 pt-2 text-center">
+        <div className="mx-auto grid w-full max-w-2xl grid-cols-2 items-end gap-24 pt-2 text-center">
           <div className="flex flex-col items-center justify-end">
             <div className="pb-1.5 text-[22px] font-bold" style={FONT_SERIF}>
               {displayDate}
@@ -293,7 +302,12 @@ function FoundersWorkshopCertificate({
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-end">
+          <div className="relative flex flex-col items-center justify-end">
+            <div
+              className="pointer-events-none absolute -left-12 bottom-1 hidden h-12 w-[1px] sm:block"
+              style={{ backgroundColor: "rgba(0, 0, 0, 0.18)" }}
+              aria-hidden="true"
+            />
             <div className="flex h-16 items-end justify-center overflow-visible">
               {signatureSrc ? (
                 <img
