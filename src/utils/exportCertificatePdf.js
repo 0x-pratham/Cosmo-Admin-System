@@ -6,11 +6,31 @@ import { prepareCloneForHtml2Canvas } from "@/utils/pdfCaptureCompat"
 const CERT_WIDTH = 1123
 const CERT_HEIGHT = 794
 const HD_SCALE = 4
+const GENXCODE_FALLBACK_URL = "https://admin.cosmolix.co.in/genxcode.svg"
+
+async function fetchSvgTextWithFallback(url) {
+  const candidates = [url]
+  if (url !== GENXCODE_FALLBACK_URL) {
+    candidates.push(GENXCODE_FALLBACK_URL)
+  }
+
+  for (const target of candidates) {
+    try {
+      const res = await fetch(target, { mode: "cors", cache: "force-cache" })
+      if (!res.ok) continue
+      const text = await res.text()
+      if (text.includes("<svg")) return text
+    } catch {
+      // Try next source
+    }
+  }
+  return null
+}
 
 async function rasterizeSvgToPngDataUrl(url, maxDim = 600) {
   try {
-    const res = await fetch(url)
-    let svgText = await res.text()
+    let svgText = await fetchSvgTextWithFallback(url)
+    if (!svgText) return null
 
     const viewBoxMatch = /viewBox=["']\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*["']/i.exec(
       svgText
@@ -33,8 +53,11 @@ async function rasterizeSvgToPngDataUrl(url, maxDim = 600) {
 
     return await new Promise((resolve) => {
       const img = new Image()
-      img.onload = () => {
+      img.onload = async () => {
         try {
+          if (typeof img.decode === "function") {
+            await img.decode().catch(() => {})
+          }
           const canvas = document.createElement("canvas")
           canvas.width = outWidth
           canvas.height = outHeight
@@ -60,15 +83,24 @@ async function rasterizeSvgToPngDataUrl(url, maxDim = 600) {
   }
 }
 
-async function waitForImagesLoaded(container) {
+async function waitForImagesLoaded(container, timeoutMs = 4000) {
   const imgs = Array.from(container.querySelectorAll("img"))
   await Promise.all(
-    imgs.map((img) => {
-      if (img.complete && img.naturalWidth > 0) return Promise.resolve()
-      return new Promise((resolve) => {
-        img.addEventListener("load", resolve, { once: true })
-        img.addEventListener("error", resolve, { once: true })
-      })
+    imgs.map(async (img) => {
+      if (!img.complete || img.naturalWidth === 0) {
+        await new Promise((resolve) => {
+          const timer = setTimeout(resolve, timeoutMs)
+          const done = () => {
+            clearTimeout(timer)
+            resolve()
+          }
+          img.addEventListener("load", done, { once: true })
+          img.addEventListener("error", done, { once: true })
+        })
+      }
+      if (typeof img.decode === "function") {
+        await img.decode().catch(() => {})
+      }
     })
   )
 }
@@ -106,10 +138,15 @@ export async function exportCertificatePdf({ studentName, certificateId }) {
   captureTarget.style.height = `${CERT_HEIGHT}px`
   captureTarget.style.overflow = "hidden"
 
-  const logoImg = captureTarget.querySelector('img[src="/genxcode.svg"], [data-cert-logo="genxcode"]')
-  if (logoImg && genxLogoPng) {
-    logoImg.removeAttribute("srcset")
-    logoImg.src = genxLogoPng
+  if (genxLogoPng) {
+    const logoImgs = captureTarget.querySelectorAll(
+      'img[src="/genxcode.svg"], img[src*="genxcode.svg"], [data-cert-logo="genxcode"], [data-cert-logo="watermark"]'
+    )
+    logoImgs.forEach((logoImg) => {
+      logoImg.removeAttribute("srcset")
+      logoImg.removeAttribute("crossorigin")
+      logoImg.src = genxLogoPng
+    })
   }
 
   stage.appendChild(captureTarget)
@@ -134,6 +171,17 @@ export async function exportCertificatePdf({ studentName, certificateId }) {
 
         const clonedRoot = clonedDoc.getElementById("certificate-hd-capture")
         if (!clonedRoot) return
+
+        if (genxLogoPng) {
+          const clonedLogos = clonedRoot.querySelectorAll(
+            'img[src="/genxcode.svg"], img[src*="genxcode.svg"], [data-cert-logo="genxcode"], [data-cert-logo="watermark"]'
+          )
+          clonedLogos.forEach((img) => {
+            img.removeAttribute("srcset")
+            img.removeAttribute("crossorigin")
+            img.src = genxLogoPng
+          })
+        }
 
         clonedRoot.style.setProperty("background-color", "#FAF8F2", "important")
         if (clonedRoot.firstElementChild) {
