@@ -1,12 +1,13 @@
 import React, { memo } from "react"
 
 export const DEFAULT_FOUNDERS_WORKSHOP_RECOGNITION =
-  'IN RECOGNITION OF ACTIVE PARTICIPATION AND ENGAGEMENT AT THE FOUNDER\'S WORKSHOP LED BY MR. PRATHAMESH BHIL, ORGANIZED BY GENXCODE IN COLLABORATION WITH HACK2SKILL AND GOOGLE FOR DEVELOPERS.'
+  'IN RECOGNITION OF ACTIVE PARTICIPATION AND ENGAGEMENT AT THE FOUNDER\'S WORKSHOP ON AI, CYBER SECURITY & VERSION CONTROL LED BY MR. PRATHAMESH BHIL, ORGANIZED BY GENXCODE IN COLLABORATION WITH HACK2SKILL AND GOOGLE FOR DEVELOPERS.'
 
 const INK_BLACK = "#000000"
 const BORDER_COLOR = "#6D7075"
 const BORDER_RULE = "1px solid rgba(90, 94, 102, 0.7)"
 const BORDER_TRACK_STYLE = { backgroundColor: "rgba(109, 112, 117, 0.6)" }
+const GENXCODE_LOGO_URL = "https://admin.cosmolix.co.in/genxcode.svg"
 
 const FONT_CINZEL = { fontFamily: "'Cinzel', 'Cormorant Garamond', Georgia, serif", color: INK_BLACK }
 const FONT_SERIF = { fontFamily: "'Cormorant Garamond', Georgia, serif", color: INK_BLACK }
@@ -178,7 +179,7 @@ function FoundersWorkshopCertificate({
       >
         <img
           data-cert-logo="watermark"
-          src="/genxcode.svg"
+          src={GENXCODE_LOGO_URL}
           alt=""
           crossOrigin="anonymous"
           decoding="sync"
@@ -209,7 +210,7 @@ function FoundersWorkshopCertificate({
           <div className="flex h-28 w-48 items-start justify-start">
             <img
               data-cert-logo="genxcode"
-              src="/genxcode.svg"
+              src={GENXCODE_LOGO_URL}
               alt="GenXCode"
               crossOrigin="anonymous"
               decoding="sync"
