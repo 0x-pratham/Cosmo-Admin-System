@@ -361,6 +361,100 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true, message: "Take Off With GenXCode certificate email sent successfully", response });
     }
 
+    // ==========================================
+    // 5. FOUNDER'S WORKSHOP CERTIFICATE EMAIL
+    // ==========================================
+    if (type === "founders_workshop_certificate") {
+      const workshopDateLabel = certificateDate || startDate || endDate || "";
+
+      const response = await resend.emails.send({
+        from: "GenXCode by Cosmolix <info@cosmolix.co.in>",
+        to: studentEmail,
+        subject: `Your Founder's Workshop Certificate - ${certificateId}`,
+        html: `
+          <!DOCTYPE html>
+          <html>
+          <body style="margin: 0; padding: 0; background-color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #F8FAFC; padding: 40px 20px;">
+              <tr>
+                <td align="center">
+                  <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(27,5,62,0.08); border: 1px solid #E2E8F0;">
+
+                    <!-- Header (Deep Purple GenXCode Theme) -->
+                    <tr>
+                      <td style="background-color: #1b053e; padding: 40px 30px; text-align: center;">
+                        <img src="https://admin.cosmolix.co.in/genxcode.svg" alt="GenXCode" width="76" style="display: block; margin: 0 auto 16px auto; border: 0; background-color: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px;" />
+                        <h1 style="color: #FFFFFF; font-size: 26px; font-weight: 700; margin: 0 0 8px 0; letter-spacing: -0.5px;">Founder&apos;s Workshop</h1>
+                        <p style="color: #c7a6f3; font-size: 13px; font-weight: 600; margin: 0; text-transform: uppercase; letter-spacing: 2px;">GenXCode · Powered by Hack2Skill &amp; Google for Developers</p>
+                      </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                      <td style="padding: 40px 30px;">
+                        <p style="font-size: 16px; color: #334155; margin: 0 0 20px 0;">Hi <strong>${studentName}</strong>,</p>
+                        <p style="font-size: 15px; color: #475569; line-height: 1.6; margin: 0 0 25px 0;">
+                          Thank you for your active participation at the <strong>Founder&apos;s Workshop</strong> by <strong>Mr. Prathamesh Bhil</strong>! We are pleased to share your official Certificate of Appreciation, powered by <strong>Hack2Skill</strong> and <strong>Google for Developers</strong>.
+                        </p>
+
+                        <!-- Details Box (Light Purple Theme) -->
+                        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #Faf5ff; border-radius: 12px; padding: 20px; margin-bottom: 30px; border: 1px solid #e9d5ff;">
+                          <tr>
+                            <td style="padding-bottom: 15px;">
+                              <p style="font-size: 12px; color: #6828a2; margin: 0 0 4px 0; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Credential ID</p>
+                              <p style="font-size: 14px; color: #1b053e; margin: 0; font-family: monospace; font-weight: 600;">${certificateId}</p>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="padding-bottom: 15px;">
+                              <p style="font-size: 12px; color: #6828a2; margin: 0 0 4px 0; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Workshop Date</p>
+                              <p style="font-size: 15px; color: #1b053e; margin: 0; font-weight: 600;">${workshopDateLabel}</p>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <p style="font-size: 12px; color: #6828a2; margin: 0 0 4px 0; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Speaker</p>
+                              <p style="font-size: 15px; color: #1b053e; margin: 0; font-weight: 600;">Mr. Prathamesh Bhil (Founder, GenXCode)</p>
+                            </td>
+                          </tr>
+                        </table>
+
+                        <p style="font-size: 15px; color: #475569; line-height: 1.6; margin: 0 0 30px 0; text-align: center;">
+                          Click below to download and view your official high-resolution Founder&apos;s Workshop certificate.
+                        </p>
+
+                        <!-- CTA (GenXCode Purple) -->
+                        <table width="100%" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td align="center">
+                              <a href="${verificationLink}" style="background-color: #6828a2; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; padding: 14px 36px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 12px rgba(104, 40, 162, 0.25);">Download Certificate</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                      <td style="padding: 30px; border-top: 1px solid #F1F5F9; background-color: #F8FAFC;">
+                        <p style="font-size: 14px; color: #1b053e; font-weight: 600; margin: 0 0 4px 0;">GenXCode Division</p>
+                        <p style="font-size: 12px; color: #94A3B8; margin: 0; text-align: center; margin-top: 20px;">
+                          &copy; ${new Date().getFullYear()} Cosmolix Private Limited. All rights reserved.<br/>
+                          Pune, Maharashtra, India
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </body>
+          </html>
+        `,
+      });
+      return res.status(200).json({ success: true, message: "Founder's Workshop certificate email sent successfully", response });
+    }
+
   } catch (error) {
     console.error(error);
     return res.status(500).json({
