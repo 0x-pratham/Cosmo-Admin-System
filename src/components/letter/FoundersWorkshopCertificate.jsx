@@ -7,7 +7,7 @@ const INK_BLACK = "#000000"
 const BORDER_COLOR = "#6D7075"
 const BORDER_RULE = "1px solid rgba(90, 94, 102, 0.7)"
 const BORDER_TRACK_STYLE = { backgroundColor: "rgba(109, 112, 117, 0.6)" }
-const GENXCODE_LOGO_URL = "https://admin.cosmolix.co.in/genxcode.svg"
+const GENXCODE_LOGO_SRC = "/genxcode.svg"
 
 const FONT_CINZEL = { fontFamily: "'Cinzel', 'Cormorant Garamond', Georgia, serif", color: INK_BLACK }
 const FONT_SERIF = { fontFamily: "'Cormorant Garamond', Georgia, serif", color: INK_BLACK }
@@ -162,6 +162,13 @@ function FoundersWorkshopCertificate({
   const displayDate = resolveCertificateDate({ certificateDate, startDate, endDate })
   const recognitionStatement = recognitionText?.trim() || DEFAULT_FOUNDERS_WORKSHOP_RECOGNITION
 
+  const handleLogoError = (e) => {
+    const img = e.currentTarget
+    if (img.dataset.fallbackApplied) return
+    img.dataset.fallbackApplied = "1"
+    img.src = "https://admin.cosmolix.co.in/genxcode.svg"
+  }
+
   return (
     <div
       ref={certificateRef}
@@ -179,9 +186,9 @@ function FoundersWorkshopCertificate({
       >
         <img
           data-cert-logo="watermark"
-          src={GENXCODE_LOGO_URL}
+          src={GENXCODE_LOGO_SRC}
           alt=""
-          crossOrigin="anonymous"
+          onError={handleLogoError}
           decoding="sync"
           className="h-auto w-[440px] object-contain opacity-[0.08] grayscale"
         />
@@ -210,9 +217,9 @@ function FoundersWorkshopCertificate({
           <div className="flex h-28 w-48 items-start justify-start">
             <img
               data-cert-logo="genxcode"
-              src={GENXCODE_LOGO_URL}
+              src={GENXCODE_LOGO_SRC}
               alt="GenXCode"
-              crossOrigin="anonymous"
+              onError={handleLogoError}
               decoding="sync"
               className="h-24 w-auto max-w-[176px] object-contain"
             />
@@ -223,7 +230,6 @@ function FoundersWorkshopCertificate({
               data-cert-logo="hack2skill"
               src="/Hack2Skill.jpg"
               alt="Hack2Skill"
-              crossOrigin="anonymous"
               decoding="sync"
               className="max-h-24 max-w-full object-contain"
             />
@@ -267,9 +273,16 @@ function FoundersWorkshopCertificate({
             {recognitionStatement}
           </p>
 
+          <p
+            className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.22em]"
+            style={FONT_MONO}
+          >
+            TRACKS: AI · CYBER SECURITY · VERSION CONTROL
+          </p>
+
           {certificateId ? (
             <p
-              className="mt-3 text-xs font-semibold uppercase tracking-[0.2em]"
+              className="mt-2 text-xs font-semibold uppercase tracking-[0.2em]"
               style={FONT_MONO}
             >
               ID: {certificateId}
@@ -295,7 +308,6 @@ function FoundersWorkshopCertificate({
                 <img
                   src={signatureSrc}
                   alt={signatoryLabel}
-                  crossOrigin="anonymous"
                   decoding="sync"
                   className="max-h-[76px] max-w-[220px] translate-y-1.5 object-contain opacity-90 mix-blend-multiply"
                 />
