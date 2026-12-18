@@ -1,8 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-// FiStar add kiya GenXCode ke liye
-import { FiFileText, FiAward, FiUserCheck, FiLogOut, FiStar } from 'react-icons/fi';
+import { FiFileText, FiAward, FiUserCheck, FiLogOut, FiStar, FiUsers } from 'react-icons/fi';
 import cosmolixLogo from "@/logo/cosmolix-logo.png";
 
 export default function AdminHub() {
@@ -42,7 +41,6 @@ export default function AdminHub() {
       bg: '#F0FDF4',
       route: '/certificates'
     },
-    // Naya GenXCode Module
     {
       id: 'genxcode',
       title: 'GenXCode Certs',
@@ -51,15 +49,23 @@ export default function AdminHub() {
       color: '#6828a2',
       bg: '#F3E8FF',
       route: '/genxcode-certificates'
+    },
+    {
+      id: 'founders-workshop',
+      title: "Founder's Workshop",
+      description: "Issue watermarked appreciation certificates for Mr. Prathamesh Bhil's workshop.",
+      icon: <FiUsers size={32} />,
+      color: '#4C1D95',
+      bg: '#EDE9FE',
+      route: '/founders-workshop-certificates'
     }
   ];
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#F8FAFC', fontFamily: '"Google Sans Flex", sans-serif' }}>
-      
       {/* Premium Header */}
       <header className="border-b" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)', backdropFilter: 'blur(12px)', borderColor: '#E2E8F0' }}>
-        <div className="max-w-[1200px] mx-auto px-8 py-5 flex items-center justify-between">
+        <div className="max-w-[1280px] mx-auto px-8 py-5 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <img src={cosmolixLogo} alt="Cosmolix" className="w-12 h-12 object-contain" />
             <div>
@@ -73,7 +79,7 @@ export default function AdminHub() {
           </div>
 
           {!authDisabled && (
-            <button 
+            <button
               onClick={handleLogout}
               className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all"
               style={{ color: '#64748B', backgroundColor: '#F1F5F9' }}
@@ -87,7 +93,7 @@ export default function AdminHub() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-[1200px] mx-auto px-8 py-16">
+      <main className="max-w-[1280px] mx-auto px-8 py-16">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4" style={{ fontFamily: 'Times New Roman, serif' }}>
             Welcome to the Workspace
@@ -97,10 +103,10 @@ export default function AdminHub() {
           </p>
         </div>
 
-        {/* Module Cards Grid - Adjusted to lg:grid-cols-4 so 4 items fit nicely */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Module Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
           {modules.map((mod) => (
-            <div 
+            <div
               key={mod.id}
               onClick={() => navigate(mod.route)}
               className="group cursor-pointer bg-white rounded-3xl p-6 border border-gray-100 transition-all duration-300 flex flex-col"
@@ -116,7 +122,7 @@ export default function AdminHub() {
                 e.currentTarget.style.borderColor = '#F3F4F6';
               }}
             >
-              <div 
+              <div
                 className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110"
                 style={{ backgroundColor: mod.bg, color: mod.color }}
               >
@@ -135,7 +141,6 @@ export default function AdminHub() {
           ))}
         </div>
       </main>
-
     </div>
   );
 }

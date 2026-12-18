@@ -2,25 +2,22 @@ import { Routes, Route } from "react-router-dom"
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute"
 import { AuthProvider } from "@/context/AuthContext"
-import AdminHub from "@/pages/AdminHub" 
-import Dashboard from "@/pages/Dashboard" 
+import AdminHub from "@/pages/AdminHub"
+import Dashboard from "@/pages/Dashboard"
 import Login from "@/pages/Login"
 import VerifyDocument from "@/pages/VerifyDocument"
 import CertificateDashboard from "@/pages/CertificateDashboard"
 import OnboardingDashboard from "@/pages/OnboardingDashboard"
-import Welcome from "@/pages/Welcome" 
+import Welcome from "@/pages/Welcome"
 
-// 1. Yaha naya GenXCode Dashboard import karo
-import GenXCodeDashboard from "@/pages/GenXCodeDashboard" 
+import GenXCodeDashboard from "@/pages/GenXCodeDashboard"
+import FoundersWorkshopDashboard from "@/pages/FoundersWorkshopDashboard"
 
 export default function App() {
   return (
     <AuthProvider>
       <Routes>
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Route path="/login" element={<Login />} />
 
         <Route
           path="/"
@@ -49,34 +46,36 @@ export default function App() {
           }
         />
 
-        <Route 
-          path="/certificates" 
+        <Route
+          path="/certificates"
           element={
             <ProtectedRoute>
               <CertificateDashboard />
             </ProtectedRoute>
-          } 
+          }
         />
 
-        {/* 2. Yaha naya GenXCode Route add kiya hai */}
-        <Route 
-          path="/genxcode-certificates" 
+        <Route
+          path="/genxcode-certificates"
           element={
             <ProtectedRoute>
               <GenXCodeDashboard />
             </ProtectedRoute>
-          } 
+          }
         />
 
         <Route
-          path="/verify/*"
-          element={<VerifyDocument />}
+          path="/founders-workshop-certificates"
+          element={
+            <ProtectedRoute>
+              <FoundersWorkshopDashboard />
+            </ProtectedRoute>
+          }
         />
 
-        <Route 
-          path="/welcome/:verificationToken" 
-          element={<Welcome />} 
-        />
+        <Route path="/verify/*" element={<VerifyDocument />} />
+
+        <Route path="/welcome/:verificationToken" element={<Welcome />} />
       </Routes>
     </AuthProvider>
   )
