@@ -6,35 +6,19 @@ import { prepareCloneForHtml2Canvas } from "@/utils/pdfCaptureCompat"
 const CERT_WIDTH = 1123
 const CERT_HEIGHT = 794
 const HD_SCALE = 4
-const GENXCODE_FALLBACK_URL = "https://admin.cosmolix.co.in/genxcode.svg"
+const GENXCODE_PUBLIC_SVG = "/genxcode.svg"
+const GENXCODE_LOGO_SELECTOR =
+  'img[src="/genxcode.svg"], img[src*="genxcode.svg"], [data-cert-logo="genxcode"], [data-cert-logo="watermark"]'
 
-async function fetchSvgTextWithFallback(url) {
-  const candidates = [url]
-  if (url !== GENXCODE_FALLBACK_URL) {
-    candidates.push(GENXCODE_FALLBACK_URL)
-  }
-
-  for (const target of candidates) {
-    try {
-      const res = await fetch(target, { mode: "cors", cache: "force-cache" })
-      if (!res.ok) continue
-      const text = await res.text()
-      if (text.includes("<svg")) return text
-    } catch {
-      // Try next source
-    }
-  }
-  return null
-}
-
-async function rasterizeSvgToPngDataUrl(url, maxDim = 600) {
+async function rasterizeSvgToPngDataUrl(url = GENXCODE_PUBLIC_SVG, maxDim = 600) {
   try {
-    let svgText = await fetchSvgTextWithFallback(url)
-    if (!svgText) return null
+    const res = await fetch(url, { cache: "no-cache" })
+    if (!res.ok) return null
+    let svgText = await res.text()
+    if (!svgText.includes("<svg")) return null
 
-    const viewBoxMatch = /viewBox=["']\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*["']/i.exec(
-      svgText
-    )
+    const viewBoxMatch =
+      /viewBox=["']\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*["']/i.exec(svgText)
     const vbWidth = viewBoxMatch ? parseFloat(viewBoxMatch[3]) : 512
     const vbHeight = viewBoxMatch ? parseFloat(viewBoxMatch[4]) : 512
     const ratio = vbWidth && vbHeight ? vbWidth / vbHeight : 1
@@ -48,39 +32,66 @@ async function rasterizeSvgToPngDataUrl(url, maxDim = 600) {
         `<svg${attrs.replace(/\s(?:width|height)=["'][^"']*["']/gi, "")} width="${outWidth}" height="${outHeight}">`
     )
 
+    // Direct data-URI fallback if blob URL fails in off-screen canvas drawing
+    const dataUriSvg = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText)}`
     const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" })
     const blobUrl = URL.createObjectURL(blob)
 
-    return await new Promise((resolve) => {
-      const img = new Image()
-      img.onload = async () => {
-        try {
-          if (typeof img.decode === "function") {
-            await img.decode().catch(() => {})
+    const drawFromSrc = (src, revokeBlob = false) =>
+      new Promise((resolve) => {
+        const img = new Image()
+        img.onload = async () => {
+          try {
+            if (typeof img.decode === "function") {
+              await img.decode().catch(() => {})
+            }
+            const canvas = document.createElement("canvas")
+            canvas.width = outWidth
+            canvas.height = outHeight
+            const ctx = canvas.getContext("2d")
+            ctx.imageSmoothingEnabled = true
+            ctx.imageSmoothingQuality = "high"
+            ctx.drawImage(img, 0, 0, outWidth, outHeight)
+            if (revokeBlob) URL.revokeObjectURL(blobUrl)
+            resolve(canvas.toDataURL("image/png"))
+          } catch {
+            if (revokeBlob) URL.revokeObjectURL(blobUrl)
+            resolve(null)
           }
-          const canvas = document.createElement("canvas")
-          canvas.width = outWidth
-          canvas.height = outHeight
-          const ctx = canvas.getContext("2d")
-          ctx.imageSmoothingEnabled = true
-          ctx.imageSmoothingQuality = "high"
-          ctx.drawImage(img, 0, 0, outWidth, outHeight)
-          URL.revokeObjectURL(blobUrl)
-          resolve(canvas.toDataURL("image/png"))
-        } catch {
-          URL.revokeObjectURL(blobUrl)
+        }
+        img.onerror = () => {
+          if (revokeBlob) URL.revokeObjectURL(blobUrl)
           resolve(null)
         }
-      }
-      img.onerror = () => {
-        URL.revokeObjectURL(blobUrl)
-        resolve(null)
-      }
-      img.src = blobUrl
-    })
+        img.src = src
+      })
+
+    const fromBlob = await drawFromSrc(blobUrl, true)
+    if (fromBlob) return fromBlob
+    return await drawFromSrc(dataUriSvg, false)
   } catch {
     return null
   }
+}
+
+function applyGenXCodeLogoToTree(root, pngDataUrl) {
+  if (!root || !pngDataUrl) return
+  const targets = root.querySelectorAll(GENXCODE_LOGO_SELECTOR)
+  targets.forEach((img) => {
+    const isWatermark = img.getAttribute("data-cert-logo") === "watermark"
+    img.removeAttribute("srcset")
+    img.removeAttribute("crossorigin")
+    img.src = pngDataUrl
+    img.style.setProperty("display", "block", "important")
+    img.style.setProperty("visibility", "visible", "important")
+    img.style.setProperty("opacity", isWatermark ? "0.08" : "1", "important")
+    if (!isWatermark) {
+      img.style.setProperty("height", "96px", "important")
+      img.style.setProperty("width", "auto", "important")
+      img.style.setProperty("max-width", "176px", "important")
+      img.style.setProperty("object-fit", "contain", "important")
+    }
+  })
 }
 
 async function waitForImagesLoaded(container, timeoutMs = 4000) {
@@ -116,9 +127,8 @@ export async function exportCertificatePdf({ studentName, certificateId }) {
     await document.fonts.ready
   }
 
-  const genxLogoPng = await rasterizeSvgToPngDataUrl("/genxcode.svg", 600)
+  const genxLogoPng = await rasterizeSvgToPngDataUrl(GENXCODE_PUBLIC_SVG, 600)
 
-  // Stage an unclipped full-size node in the DOM so html2canvas sees all 4 corners & logos
   const stage = document.createElement("div")
   stage.style.cssText = `
     position: fixed;
@@ -138,16 +148,7 @@ export async function exportCertificatePdf({ studentName, certificateId }) {
   captureTarget.style.height = `${CERT_HEIGHT}px`
   captureTarget.style.overflow = "hidden"
 
-  if (genxLogoPng) {
-    const logoImgs = captureTarget.querySelectorAll(
-      'img[src="/genxcode.svg"], img[src*="genxcode.svg"], [data-cert-logo="genxcode"], [data-cert-logo="watermark"]'
-    )
-    logoImgs.forEach((logoImg) => {
-      logoImg.removeAttribute("srcset")
-      logoImg.removeAttribute("crossorigin")
-      logoImg.src = genxLogoPng
-    })
-  }
+  applyGenXCodeLogoToTree(captureTarget, genxLogoPng)
 
   stage.appendChild(captureTarget)
   document.body.appendChild(stage)
@@ -172,16 +173,7 @@ export async function exportCertificatePdf({ studentName, certificateId }) {
         const clonedRoot = clonedDoc.getElementById("certificate-hd-capture")
         if (!clonedRoot) return
 
-        if (genxLogoPng) {
-          const clonedLogos = clonedRoot.querySelectorAll(
-            'img[src="/genxcode.svg"], img[src*="genxcode.svg"], [data-cert-logo="genxcode"], [data-cert-logo="watermark"]'
-          )
-          clonedLogos.forEach((img) => {
-            img.removeAttribute("srcset")
-            img.removeAttribute("crossorigin")
-            img.src = genxLogoPng
-          })
-        }
+        applyGenXCodeLogoToTree(clonedRoot, genxLogoPng)
 
         clonedRoot.style.setProperty("background-color", "#FAF8F2", "important")
         if (clonedRoot.firstElementChild) {

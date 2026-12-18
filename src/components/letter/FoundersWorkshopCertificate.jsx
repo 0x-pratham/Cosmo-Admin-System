@@ -162,13 +162,6 @@ function FoundersWorkshopCertificate({
   const displayDate = resolveCertificateDate({ certificateDate, startDate, endDate })
   const recognitionStatement = recognitionText?.trim() || DEFAULT_FOUNDERS_WORKSHOP_RECOGNITION
 
-  const handleLogoError = (e) => {
-    const img = e.currentTarget
-    if (img.dataset.fallbackApplied) return
-    img.dataset.fallbackApplied = "1"
-    img.src = "https://admin.cosmolix.co.in/genxcode.svg"
-  }
-
   return (
     <div
       ref={certificateRef}
@@ -188,7 +181,6 @@ function FoundersWorkshopCertificate({
           data-cert-logo="watermark"
           src={GENXCODE_LOGO_SRC}
           alt=""
-          onError={handleLogoError}
           decoding="sync"
           className="h-auto w-[440px] object-contain opacity-[0.08] grayscale"
         />
@@ -219,7 +211,6 @@ function FoundersWorkshopCertificate({
               data-cert-logo="genxcode"
               src={GENXCODE_LOGO_SRC}
               alt="GenXCode"
-              onError={handleLogoError}
               decoding="sync"
               className="h-24 w-auto max-w-[176px] object-contain"
             />
